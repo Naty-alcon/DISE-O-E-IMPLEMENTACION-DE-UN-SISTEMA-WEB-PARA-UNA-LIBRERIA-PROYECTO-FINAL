@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Usuarios{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4 fw-bold text-primary">👥 Gestión de Usuarios</h1>
+    <a href="{{ url_for('usuario.create') }}" class="btn btn-success mb-3">➕ Nuevo Usuario</a>
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Email</th>
+                <th>Celular</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ u.id_usuario }}</td>
+                <td>{{ u.nombre }}</td>
+                <td>{{ u.apellido }}</td>
+                <td>{{ u.usuario }}</td>
+                <td>
+                    {% if u.rol == "administrador" %}
+                        <span class="badge bg-danger">{{ u.rol }}</span>
+                    {% elif u.rol == "vendedor" %}
+                        <span class="badge bg-warning text-dark">{{ u.rol }}</span>
+                    {% else %}
+                        <span class="badge bg-info">{{ u.rol }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.celular }}</td>
+                <td>
+                    {% if u.estado == "activo" %}
+                        <span class="badge bg-success">{{ u.estado }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ u.estado }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('usuario.edit', id_usuario=u.id_usuario) }}" class="btn btn-sm btn-primary">✏️ Editar</a>
+                    <form method="POST" action="{{ url_for('usuario.delete', id_usuario=u.id_usuario) }}" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este usuario?');">
+                        <button type="submit" class="btn btn-sm btn-danger">🗑️ Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        transition: background-color 0.2s ease;
+    }
+    
+    .btn-sm {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}

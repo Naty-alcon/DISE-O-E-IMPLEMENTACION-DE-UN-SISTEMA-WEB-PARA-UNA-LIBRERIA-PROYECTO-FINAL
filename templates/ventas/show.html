@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Venta{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Detalle de la Venta</h1>
+    <p><strong>ID:</strong> {{ venta.id_venta }}</p>
+    <p><strong>Cliente:</strong> {{ venta.cliente.nombres }} {{ venta.cliente.apellidos }}</p>
+    <p><strong>Usuario:</strong> {{ venta.usuario.nombre }} {{ venta.usuario.apellido }}</p>
+    <p><strong>Sucursal:</strong> {{ venta.sucursal.nombre }}</p>
+    <p><strong>Fecha:</strong> {{ venta.fecha_venta }}</p>
+    <p><strong>Total:</strong> {{ venta.total }}</p>
+
+    <h3>Productos</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in venta.detalles %}
+            <tr>
+                <td>{{ d.producto.nombre }}</td>
+                <td>{{ d.cantidad }}</td>
+                <td>{{ d.precio_unitario }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if venta.factura %}
+        <a href="{{ url_for('factura.ver_factura', id_factura=venta.factura.id_factura) }}" class="btn btn-info">Ver Factura</a>
+    {% endif %}
+</div>
+{% endblock %}

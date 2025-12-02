@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Bienvenido - Librería Rincón del Estudiante{% endblock %}
+{% block content %}
+<div class="full-bleed">
+  <div class="hero-landing position-relative">
+    <div class="hero-overlay"></div>
+    <div class="hero-content text-center text-white">
+    <h1 class="display-5 fw-bold">Bienvenido a Librería Rincón del Estudiante</h1>
+    <p class="col-lg-8 mx-auto fs-5 mt-3">
+      Sistema de gestión de librería para administrar productos, inventario, compras, ventas y facturación.
+    </p>
+    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mt-4">
+      <a href="{{ url_for('usuario.login') }}" class="btn btn-primary btn-lg px-4 gap-3">Iniciar sesión</a>
+      <a href="{{ url_for('catalogo') }}" class="btn btn-outline-light btn-lg px-4">Ver catálogo</a>
+    </div>
+  </div>
+  </div>
+</div>
+
+<style>
+.full-bleed{ width:100vw; position:relative; left:50%; right:50%; margin-left:-50vw; margin-right:-50vw; }
+.hero-landing {
+  position: relative;
+  min-height: calc(100vh - 56px);
+  background: url("{{ url_for('static', filename='img/pagina.jpg') }}") center center / cover no-repeat fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+}
+</style>
+
+<hr class="my-5" />
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <center>
+        <h5 class="card-title">Mision</h5>
+        <p class="card-text">Ayudarte a aprender. Ofrecemos libros y materiales de calidad, con un servicio rápido y personalizado, para que tu camino académico sea más fácil y productivo.</p>
+        </center>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <center>
+        <h5 class="card-title">Vision</h5>
+        <p class="card-text">Ser la librería favorita de los estudiantes: accesible, confiable y siempre al día con lo que necesitas para estudiar y crecer.
+
+</p>
+        </center>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <center>
+        <h5 class="card-title">Conocenos</h5>
+        <p class="card-text">Somos Librería Rincón del Estudiante: tu aliado en la universidad, la prepa o la escuela. Con un sistema sencillo y un equipo comprometido, te ayudamos a encontrar todo lo que necesitas para estudiar sin complicaciones.</p>
+      </center>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

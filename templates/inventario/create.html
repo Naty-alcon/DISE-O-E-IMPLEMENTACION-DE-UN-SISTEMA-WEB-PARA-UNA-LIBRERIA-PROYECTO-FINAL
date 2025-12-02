@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Nuevo Inventario{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 >Registrar Inventario</h1>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Producto</label>
+            <select name="id_producto" class="form-select" required>
+                {% for p in productos %}
+                    <option value="{{ p.id_producto }}">{{ p.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sucursal</label>
+            <select name="id_sucursal" class="form-select" required>
+                {% for s in sucursales %}
+                    <option value="{{ s.id_sucursal }}">{{ s.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Stock Actual</label>
+            <input type="number" name="stock_actual" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Stock Mínimo</label>
+            <input type="number" name="stock_minimo" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Stock Máximo</label>
+            <input type="number" name="stock_maximo" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+    </form>
+</div>
+{% endblock %}

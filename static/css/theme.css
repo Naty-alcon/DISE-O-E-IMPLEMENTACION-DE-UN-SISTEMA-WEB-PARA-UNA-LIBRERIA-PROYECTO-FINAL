@@ -1,0 +1,409 @@
+:root{
+  --primary:#9b5de5; /* lila */
+  --primary-600:#7f3dcf;
+  --secondary:#ff70a6; /* rosa */
+  --secondary-600:#ff4d8d;
+  --bg:#fff1fb; /* fondo suave rosado */
+  --text:#2b2b2b;
+}
+
+/* Fondo global y tipografía */
+body {
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)),
+    url('https://i.pinimg.com/736x/b9/44/8b/b9448b60998bf3b38974ca9a9bb85aa3.jpg');
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed; /* opcional */
+  color: var(--text);
+}
+body{ background: var(--bg); color: var(--text); }
+
+/* Navbar en degradado lila-rosa */
+.navbar{ background: linear-gradient(90deg, var(--primary), var(--secondary)) !important; }
+.navbar .navbar-brand, .navbar .nav-link{ color:#fff !important; }
+.navbar .nav-link.active{ font-weight:600; text-decoration: underline; }
+
+/* Botones */
+.btn-primary{ background-color: var(--primary); border-color: var(--primary); }
+.btn-primary:hover{ background-color: var(--primary-600); border-color: var(--primary-600); }
+.btn-outline-primary{ color: var(--primary); border-color: var(--primary); }
+.btn-outline-primary:hover{ background-color: var(--primary); color:#fff; }
+.btn-info{ background-color: var(--secondary); border-color: var(--secondary); }
+.btn-info:hover{ background-color: var(--secondary-600); border-color: var(--secondary-600); }
+.btn-secondary{ background-color:#c77dff; border-color:#c77dff; }
+.btn-secondary:hover{ background-color:#a56bf5; border-color:#a56bf5; }
+
+/* Títulos */
+h1,h2,h3,h4,h5{ color: var(--primary-600); }
+
+/* Tarjetas */
+.card{ border: none; box-shadow: 0 4px 16px rgba(155,93,229,0.15); }
+.card .card-title{ color: var(--primary-600); }
+
+/* ============================================
+   TABLAS MEJORADAS - ENCABEZADO NEGRO COMPLETO
+   ============================================ */
+
+/* RESET Y ESTILOS BASE PARA TABLAS */
+.table {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  margin: 20px 0;
+  table-layout: fixed;
+}
+
+/* ENCABEZADO NEGRO CON LETRAS BLANCAS - TODOS LOS CAMPOS */
+.table thead {
+  background: #000000 !important;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para TODAS las celdas del encabezado */
+.table thead th {
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 18px 16px;
+  text-align: left;
+  border: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Eliminar borde derecho del último th */
+.table thead th:last-child {
+  border-right: none;
+}
+
+/* Efecto hover para celdas del encabezado */
+.table thead th:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  transform: translateY(-1px);
+}
+
+/* Enlaces dentro del encabezado */
+.table thead a,
+.table thead th a {
+  color: #ffffff !important;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.table thead a:hover,
+.table thead th a:hover {
+  color: #f8f8f8 !important;
+  text-decoration: none;
+  padding-left: 4px;
+}
+
+/* Indicador visual para enlaces */
+.table thead a::after,
+.table thead th a::after {
+  content: '↗';
+  opacity: 0;
+  font-size: 0.85em;
+  margin-left: 6px;
+  transition: opacity 0.2s ease;
+}
+
+.table thead a:hover::after,
+.table thead th a:hover::after {
+  opacity: 0.8;
+}
+
+/* MEJORAS PARA EL CUERPO DE LA TABLA */
+.table tbody tr {
+  transition: all 0.25s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Filas pares con color sutil */
+.table tbody tr:nth-child(even) {
+  background: #fff6fb;
+}
+
+/* Efecto hover para filas */
+.table tbody tr:hover {
+  background-color: #f8f0f7 !important;
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Celdas del cuerpo */
+.table tbody td {
+  padding: 16px;
+  color: #333333;
+  border-top: 1px solid rgba(0, 0, 0, 0.03);
+  vertical-align: middle;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* Borde entre celdas del cuerpo */
+.table tbody td:not(:last-child) {
+  border-right: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* VARIANTES DE ENCABEZADO */
+/* Variante negra más suave */
+.table.thead-dark thead {
+  background: #1a1a1a !important;
+}
+
+/* Variante con gradiente */
+.table.thead-gradient thead {
+  background: linear-gradient(135deg, #000000 0%, #2d2d2d 100%) !important;
+}
+
+/* Variante con sombra interna */
+.table.thead-shadow thead {
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ENCABEZADOS ORDENABLES MEJORADOS */
+.table thead th.sortable {
+  cursor: pointer;
+  user-select: none;
+  padding-right: 30px;
+}
+
+.table thead th.sortable::before {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.2s ease;
+}
+
+.table thead th.sort-asc::before {
+  border-top: none;
+  border-bottom: 5px solid #ffffff;
+}
+
+.table thead th.sort-desc::before {
+  border-top: 5px solid #ffffff;
+  border-bottom: none;
+}
+
+/* ESTILOS PARA TABLAS CON BORDES COMPLETOS */
+.table.table-bordered {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.table.table-bordered thead th {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.table.table-bordered tbody td {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ENCABEZADOS VERTICALES (para primera columna) */
+.table thead th.vertical-header,
+.table tbody td:first-child.vertical-header {
+  background: #000000;
+  color: #ffffff !important;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  width: 40px;
+  padding: 20px 8px;
+}
+
+/* RESPONSIVIDAD */
+@media (max-width: 992px) {
+  .table {
+    border-radius: 8px;
+  }
+  
+  .table thead th,
+  .table tbody td {
+    padding: 14px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Convertir tabla en bloques para móviles */
+  .table.mobile-responsive {
+    display: block;
+  }
+  
+  .table.mobile-responsive thead {
+    display: none;
+  }
+  
+  .table.mobile-responsive tbody,
+  .table.mobile-responsive tr,
+  .table.mobile-responsive td {
+    display: block;
+    width: 100%;
+  }
+  
+  .table.mobile-responsive tbody tr {
+    margin-bottom: 15px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  
+  .table.mobile-responsive tbody td {
+    border: none;
+    padding: 10px;
+    position: relative;
+    padding-left: 45%;
+  }
+  
+  .table.mobile-responsive tbody td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 600;
+    color: #000000;
+    background: #f5f5f5;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+}
+
+/* SCROLL HORIZONTAL SUAVE */
+.table-scroll-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #000000 #f0f0f0;
+}
+
+.table-scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 4px;
+}
+
+/* ANIMACIONES DE ENTRADA */
+.table tbody tr {
+  animation: fadeInRow 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Retraso escalonado para filas */
+.table tbody tr:nth-child(1) { animation-delay: 0.05s; }
+.table tbody tr:nth-child(2) { animation-delay: 0.1s; }
+.table tbody tr:nth-child(3) { animation-delay: 0.15s; }
+.table tbody tr:nth-child(4) { animation-delay: 0.2s; }
+.table tbody tr:nth-child(5) { animation-delay: 0.25s; }
+
+/* ESTILOS PARA PIES DE TABLA */
+.table tfoot {
+  background: #f9f9f9;
+  border-top: 2px solid #000000;
+}
+
+.table tfoot td {
+  padding: 14px 16px;
+  font-weight: 600;
+  color: #000000;
+}
+
+/* CLASE DE UTILIDAD PARA ENCABEZADOS SIEMPRE NEGROS */
+.table thead.th-black th {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Forzar encabezados negros incluso con otros estilos */
+.table thead th[class*="bg-"]:not(.bg-black):not(.bg-dark) {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+/* Formularios */
+.form-control, .form-select{ border-color:#e8d0ff; }
+.form-control:focus, .form-select:focus{ border-color: var(--primary); box-shadow: 0 0 0 .25rem rgba(155,93,229,.25); }
+
+/* Badges y pill */
+.badge.bg-info{ background-color: var(--secondary) !important; color:#fff !important; }
+.badge.bg-success{ background-color:#00c2a8 !important; }
+.badge.bg-danger{ background-color:#ff477e !important; }
+
+/* Hero landing (si existe) */
+.hero-landing{ position:relative; }
+.hero-landing .btn-outline-light{ border-color:#fff; color:#fff; }
+.hero-landing .btn-outline-light:hover{ background:#fff; color:var(--primary); }
+
+/* Enlaces */
+a{ color: var(--primary); }
+a:hover{ color: var(--primary-600); }
+
+/* Footer o secciones separadoras */
+hr{ border-top: 2px dashed #e8d0ff; opacity:1; }
+
+/* Utilidades */
+.text-primary{ color: var(--primary) !important; }
+.bg-primary{ background-color: var(--primary) !important; }
+.bg-secondary{ background-color: var(--secondary) !important; }
+
+/* Botones de "Nuevo" en lila: sobrescribir success para listas que usan btn-success */
+.btn-success{ background-color: var(--primary) !important; border-color: var(--primary) !important; color:#fff !important; }
+.btn-success:hover{ background-color: var(--primary-600) !important; border-color: var(--primary-600) !important; }
+
+/* Clase utilitaria opcional para botones "Nuevo" */
+.btn-new,
+.btn[class*="btn-"].btn-new{
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color:#fff !important;
+}
+.btn-new:hover,
+.btn[class*="btn-"].btn-new:hover{
+  background-color: var(--primary-600) !important;
+  border-color: var(--primary-600) !important;
+}

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}Editar Usuario - Rincón del Estudiante{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+                    <h1 class="mb-4 fw-bold text-primary">✏️ Editar Usuario</h1>
+                    
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="nombre" class="form-label fw-semibold">Nombre</label>
+                                <input type="text" name="nombre" id="nombre" class="form-control form-control-lg rounded-3" 
+                                       value="{{ usuario.nombre }}" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <label for="apellido" class="form-label fw-semibold">Apellido</label>
+                                <input type="text" name="apellido" id="apellido" class="form-control form-control-lg rounded-3" 
+                                       value="{{ usuario.apellido }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="usuario" class="form-label fw-semibold">Usuario</label>
+                                <input type="text" name="usuario" id="usuario" class="form-control form-control-lg rounded-3" 
+                                       value="{{ usuario.usuario }}" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <label for="email" class="form-label fw-semibold">Email</label>
+                                <input type="email" name="email" id="email" class="form-control form-control-lg rounded-3" 
+                                       value="{{ usuario.email }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="celular" class="form-label fw-semibold">Celular</label>
+                                <input type="text" name="celular" id="celular" class="form-control form-control-lg rounded-3" 
+                                       value="{{ usuario.celular }}" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <label for="rol" class="form-label fw-semibold">Rol</label>
+                                <select name="rol" id="rol" class="form-control form-control-lg rounded-3" required>
+                                    <option value="administrador" {% if usuario.rol == 'administrador' %}selected{% endif %}>Administrador</option>
+                                    <option value="vendedor" {% if usuario.rol == 'vendedor' %}selected{% endif %}>Vendedor</option>
+                                    <option value="cliente" {% if usuario.rol == 'cliente' %}selected{% endif %}>Cliente</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="id_sucursal" class="form-label fw-semibold">Sucursal</label>
+                            <input type="text" name="id_sucursal" id="id_sucursal" class="form-control form-control-lg rounded-3" 
+                                   value="{{ usuario.id_sucursal }}">
+                        </div>
+                        
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3 fw-bold">💾 Guardar Cambios</button>
+                            <a href="{{ url_for('usuario.index') }}" class="btn btn-secondary btn-lg rounded-3 fw-bold">❌ Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 10px 30px rgba(0, 123, 255, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+        border: none;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #0b5ed7 0%, #0a58ca 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+    }
+    
+    .btn-secondary {
+        background: #6c757d;
+        border: none;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}

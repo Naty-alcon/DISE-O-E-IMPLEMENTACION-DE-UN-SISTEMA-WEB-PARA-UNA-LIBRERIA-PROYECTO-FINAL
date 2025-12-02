@@ -1,0 +1,429 @@
+{% extends 'base.html' %}
+{% block title %}Tienda en línea{% endblock %}
+{% block content %}
+<style>
+    :root {
+        --primary-lila: #9c27b0;
+        --primary-lila-dark: #7b1fa2;
+        --primary-lila-light: #e1bee7;
+        --secondary-pink: #e91e63;
+        --secondary-pink-dark: #c2185b;
+        --secondary-pink-light: #f8bbd9;
+        --accent-purple: #673ab7;
+        --accent-purple-light: #d1c4e9;
+        --light-bg: #f9f5ff;
+        --dark-text: #4a148c;
+        --medium-text: #7e57c2;
+        --light-text: #b39ddb;
+    }
+    
+    body {
+        background-color: #fafafa;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 6px 15px rgba(156, 39, 176, 0.1);
+        transition: all 0.3s ease;
+        overflow: hidden;
+        background: linear-gradient(145deg, #ffffff 0%, var(--light-bg) 100%);
+        border: 1px solid var(--primary-lila-light);
+    }
+    
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(156, 39, 176, 0.2);
+        border-color: var(--primary-lila);
+    }
+    
+    .card-body {
+        padding: 1.75rem;
+    }
+    
+    .product-name {
+        color: var(--dark-text);
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        min-height: 2.5rem;
+        font-size: 1.2rem;
+    }
+    
+    .product-description {
+        color: var(--medium-text);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        min-height: 4rem;
+    }
+    
+    .price-tag {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary-lila);
+        background: linear-gradient(135deg, var(--primary-lila-light) 0%, var(--accent-purple-light) 100%);
+        padding: 0.4rem 1rem;
+        border-radius: 10px;
+        border: 2px solid var(--primary-lila-light);
+    }
+    
+    .cart-button {
+        background: linear-gradient(135deg, var(--primary-lila) 0%, var(--accent-purple) 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 0.6rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: white;
+        box-shadow: 0 4px 10px rgba(156, 39, 176, 0.3);
+    }
+    
+    .cart-button:hover {
+        background: linear-gradient(135deg, var(--primary-lila-dark) 0%, var(--accent-purple) 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(156, 39, 176, 0.4);
+        color: white;
+    }
+    
+    .view-cart-btn {
+        background: linear-gradient(135deg, var(--secondary-pink) 0%, #ff4081 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 0.6rem 1.8rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: white;
+        box-shadow: 0 4px 12px rgba(233, 30, 99, 0.3);
+    }
+    
+    .view-cart-btn:hover {
+        background: linear-gradient(135deg, var(--secondary-pink-dark) 0%, #f50057 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(233, 30, 99, 0.4);
+        color: white;
+    }
+    
+    .quantity-input-group {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 2px solid var(--primary-lila-light);
+        box-shadow: 0 3px 8px rgba(156, 39, 176, 0.1);
+    }
+    
+    .quantity-input-group .btn-outline-secondary {
+        border: none;
+        background-color: var(--primary-lila-light);
+        color: var(--primary-lila-dark);
+        font-weight: bold;
+        width: 40px;
+        transition: all 0.2s ease;
+    }
+    
+    .quantity-input-group .btn-outline-secondary:hover {
+        background-color: var(--primary-lila);
+        color: white;
+    }
+    
+    .quantity-input {
+        border: none;
+        text-align: center;
+        font-weight: 600;
+        color: var(--dark-text);
+        background-color: white;
+    }
+    
+    .quantity-input:focus {
+        box-shadow: none;
+        border-color: var(--primary-lila);
+    }
+    
+    .header-container {
+        background: linear-gradient(135deg, var(--primary-lila) 0%, var(--secondary-pink) 100%);
+        padding: 2rem;
+        border-radius: 18px;
+        margin-bottom: 2.5rem;
+        color: white;
+        box-shadow: 0 8px 25px rgba(156, 39, 176, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .header-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    .store-title {
+        font-weight: 800;
+        margin-bottom: 0.4rem;
+        font-size: 2rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        position: relative;
+    }
+    
+    .store-subtitle {
+        opacity: 0.95;
+        font-size: 1.05rem;
+        position: relative;
+    }
+    
+    .badge-cart {
+        background-color: rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 0.4rem 0.9rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-left: 0.5rem;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    
+    .badge-id {
+        background: linear-gradient(135deg, var(--accent-purple) 0%, var(--primary-lila) 100%);
+        color: white;
+        font-size: 0.75rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+    
+    .badge-stock {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+    
+    .badge-success {
+        background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+        border: none;
+    }
+    
+    .badge-warning {
+        background: linear-gradient(135deg, #ff9800 0%, #ef6c00 100%);
+        color: white;
+        border: none;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, #f9f5ff 0%, #f3e5f5 100%);
+        border-radius: 20px;
+        border: 2px dashed var(--primary-lila-light);
+        margin: 2rem 0;
+    }
+    
+    .empty-state-icon {
+        font-size: 4rem;
+        color: var(--primary-lila);
+        margin-bottom: 1.5rem;
+        opacity: 0.7;
+    }
+    
+    .empty-state h3 {
+        color: var(--dark-text);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    
+    .empty-state p {
+        color: var(--medium-text);
+        font-size: 1.1rem;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .product-image-placeholder {
+        height: 180px;
+        background: linear-gradient(135deg, var(--primary-lila-light) 0%, var(--secondary-pink-light) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-lila);
+        font-size: 4rem;
+        opacity: 0.8;
+    }
+    
+    /* Animaciones */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .card {
+        animation: fadeIn 0.5s ease forwards;
+        animation-delay: calc(var(--animation-order) * 0.1s);
+        opacity: 0;
+    }
+</style>
+
+<div class="header-container">
+    <div class="d-flex justify-content-between align-items-center position-relative">
+        <div>
+            <h1 class="store-title h2 mb-1">LIBRERIA RINCON DEL ESTUDIANTE EN LINEA</h1>
+            <p class="store-subtitle mb-0">REALIZA TU COMPRA A GUSTO Y COMODIDAD EN NUESTRA LIBRERIA</p>
+        </div>
+        <a href="{{ url_for('shop.ver_carrito') }}" class="btn view-cart-btn d-flex align-items-center position-relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-cart3 me-2" viewBox="0 0 16 16">
+                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+            </svg>
+            Ver carrito
+            <span class="badge-cart ms-2" id="cart-badge">0</span>
+        </a>
+    </div>
+</div>
+
+{% if productos %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+  {% for p in productos %}
+  <div class="col" style="--animation-order: {{ loop.index }}">
+    <div class="card h-100 d-flex flex-column">
+      <!-- Placeholder para imagen del producto -->
+      <div class="product-image-placeholder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="currentColor" class="bi bi-gift" viewBox="0 0 16 16">
+          <path d="M3 2.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5V7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A2.968 2.968 0 0 1 3 2.506V2.5zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43a.522.522 0 0 0 .023.07zM9 3h2.932a.56.56 0 0 0 .023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0V3zM1 4v2h6V4H1zm8 0v2h6V4H9zm5 3H9v8h4.5a.5.5 0 0 0 .5-.5V7zm-7 8V7H2v7.5a.5.5 0 0 0 .5.5H7z"/>
+        </svg>
+      </div>
+      
+      <div class="card-body d-flex flex-column">
+        <div class="mb-2 d-flex justify-content-between align-items-center">
+          <span class="badge-id">ID: {{ p.id_producto }}</span>
+          {% if p.stock and p.stock > 0 %}
+            <span class="badge badge-success">Disponible</span>
+          {% else %}
+            <span class="badge badge-warning">Agotado</span>
+          {% endif %}
+        </div>
+        
+        <h5 class="product-name">{{ p.nombre }}</h5>
+        <p class="product-description">{{ p.descripcion }}</p>
+        
+        <div class="mt-auto">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="price-tag">Bs {{ '%.2f'|format(p.precio) }}</div>
+            {% if p.stock %}
+              <small class="text-muted" style="color: var(--medium-text) !important;">{{ p.stock }} unidades</small>
+            {% endif %}
+          </div>
+          
+          <form action="{{ url_for('shop.agregar_carrito') }}" method="post" class="d-flex gap-2">
+            <input type="hidden" name="id_producto" value="{{ p.id_producto }}" />
+            <div class="input-group quantity-input-group flex-nowrap">
+              <button class="btn btn-outline-secondary" type="button" onclick="decreaseQuantity(this)">-</button>
+              <input type="number" name="cantidad" value="1" min="1" max="{{ p.stock if p.stock else 99 }}" class="form-control quantity-input text-center" />
+              <button class="btn btn-outline-secondary" type="button" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button type="submit" class="btn cart-button flex-grow-1 d-flex align-items-center justify-content-center" {% if not p.stock or p.stock <= 0 %}disabled{% endif %}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-cart-plus me-2" viewBox="0 0 16 16">
+                <path d="M9 5.5a.5.5 0 0 0-1 0V7H6.5a.5.5 0 0 0 0 1H8v1.5a.5.5 0 0 0 1 0V8h1.5a.5.5 0 0 0 0-1H9V5.5z"/>
+                <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1H.5zm3.915 10L3.102 4h10.796l-1.313 7h-8.17zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+              </svg>
+              {% if p.stock and p.stock > 0 %}Añadir{% else %}Agotado{% endif %}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-state-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" class="bi bi-inboxes" viewBox="0 0 16 16">
+            <path d="M4.98 1a.5.5 0 0 0-.39.188L1.54 5H6a.5.5 0 0 1 .5.5 1.5 1.5 0 0 0 3 0A.5.5 0 0 1 10 5h4.46l-3.05-3.812A.5.5 0 0 0 11.02 1H4.98zm9.954 5H10.45a2.5 2.5 0 0 1-4.9 0H1.066l.32 2.562A.5.5 0 0 0 1.884 9h12.234a.5.5 0 0 0 .496-.438L14.933 6zM3.809.563A1.5 1.5 0 0 1 4.981 0h6.038a1.5 1.5 0 0 1 1.172.563l3.7 4.625a.5.5 0 0 1 .105.374l-.39 3.124A1.5 1.5 0 0 1 14.117 10H1.883A1.5 1.5 0 0 1 .394 8.686l-.39-3.124a.5.5 0 0 1 .106-.374L3.81.563zM.125 11.17A.5.5 0 0 1 .5 11H6a.5.5 0 0 1 .5.5 1.5 1.5 0 0 0 3 0 .5.5 0 0 1 .5-.5h5.5a.5.5 0 0 1 .496.562l-.39 3.124A1.5 1.5 0 0 1 14.117 16H1.883a1.5 1.5 0 0 1-1.489-1.314l-.39-3.124a.5.5 0 0 1 .121-.393zm.941.83.32 2.562a.5.5 0 0 0 .497.438h12.234a.5.5 0 0 0 .496-.438l.32-2.562H10.45a2.5 2.5 0 0 1-4.9 0H1.066z"/>
+        </svg>
+    </div>
+    <h3 class="h3 mb-3">No hay productos disponibles</h3>
+    <p class="mb-4">Estamos actualizando nuestro catálogo con nuevos productos increíbles.</p>
+    <a href="#" class="btn cart-button px-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bell me-2" viewBox="0 0 16 16">
+            <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z"/>
+        </svg>
+        Notificarme cuando haya productos
+    </a>
+</div>
+{% endif %}
+
+<script>
+    function increaseQuantity(button) {
+        const input = button.parentElement.querySelector('input[type="number"]');
+        const max = parseInt(input.max) || 99;
+        if (parseInt(input.value) < max) {
+            input.value = parseInt(input.value) + 1;
+            animateButton(button, 'up');
+        }
+    }
+    
+    function decreaseQuantity(button) {
+        const input = button.parentElement.querySelector('input[type="number"]');
+        if (parseInt(input.value) > 1) {
+            input.value = parseInt(input.value) - 1;
+            animateButton(button, 'down');
+        }
+    }
+    
+    function animateButton(button, direction) {
+        button.style.transform = direction === 'up' ? 'scale(1.2)' : 'scale(0.9)';
+        setTimeout(() => {
+            button.style.transform = 'scale(1)';
+        }, 150);
+    }
+    
+    // Actualizar el contador del carrito
+    document.addEventListener('DOMContentLoaded', function() {
+        // Simulación: Obtener cantidad del carrito
+        const cartCount = localStorage.getItem('cartItemCount') || 0;
+        const badge = document.getElementById('cart-badge');
+        if (badge && cartCount > 0) {
+            badge.textContent = cartCount;
+            badge.style.animation = 'pulse 1.5s infinite';
+        }
+        
+        // Mejora de la interacción con los inputs de cantidad
+        document.querySelectorAll('.quantity-input').forEach((input, index) => {
+            input.addEventListener('change', function() {
+                const max = parseInt(this.max) || 99;
+                const min = parseInt(this.min) || 1;
+                let value = parseInt(this.value);
+                
+                if (isNaN(value) || value < min) {
+                    this.value = min;
+                } else if (value > max) {
+                    this.value = max;
+                }
+                
+                // Efecto visual al cambiar
+                this.style.boxShadow = '0 0 0 3px rgba(156, 39, 176, 0.3)';
+                setTimeout(() => {
+                    this.style.boxShadow = '';
+                }, 500);
+            });
+        });
+        
+        // Animación para las tarjetas
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.style.opacity = '1';
+        });
+        
+        // Añadir estilo para animación de pulso
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+{% endblock %}

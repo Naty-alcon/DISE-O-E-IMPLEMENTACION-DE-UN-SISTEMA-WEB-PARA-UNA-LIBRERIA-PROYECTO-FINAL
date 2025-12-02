@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Sucursal{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Detalle de la Sucursal</h1>
+    <p><strong>ID:</strong> {{ sucursal.id_sucursal }}</p>
+    <p><strong>Nombre:</strong> {{ sucursal.nombre }}</p>
+    <p><strong>Dirección:</strong> {{ sucursal.direccion }}</p>
+    <p><strong>Teléfono:</strong> {{ sucursal.telefono }}</p>
+</div>
+{% endblock %}

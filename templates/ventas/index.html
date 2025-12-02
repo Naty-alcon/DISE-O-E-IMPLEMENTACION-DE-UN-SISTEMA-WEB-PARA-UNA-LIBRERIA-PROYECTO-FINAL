@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}Ventas{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Gestión de Ventas</h1>
+    <a href="{{ url_for('venta.create') }}" class="btn btn-success mb-3">➕ Nueva Venta</a>
+    <table class="table table-striped" id="ventasTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Usuario</th>
+                <th>Sucursal</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Factura</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in ventas %}
+            <tr class="venta-row" data-id="{{ v.id_venta }}">
+                <td>{{ v.id_venta }}</td>
+                <td>{{ v.cliente.nombres }} {{ v.cliente.apellidos }}</td>
+                <td>{{ v.usuario.nombre }} {{ v.usuario.apellido }}</td>
+                <td>{{ v.sucursal.nombre }}</td>
+                <td>{{ v.fecha_venta }}</td>
+                <td>{{ v.total }}</td>
+                <td>
+                    {% if v.factura %}
+                        <a href="{{ url_for('factura.ver_factura', id_factura=v.factura.id_factura) }}" class="btn btn-info btn-sm">Ver Factura</a>
+                    {% else %}
+                        <span class="text-muted">No generada</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="mt-4">
+        <h4>Detalle de venta</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm" id="detalleVentaTable">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="5" class="text-center text-muted">Seleccione una venta para ver el detalle</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th colspan="4" class="text-end">Total detalle:</th>
+                <th id="detalleTotal">0.00</th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+    </div>
+</div>
+
+<style>
+.venta-row.selected { background: #e7f1ff; }
+</style>
+
+<script>
+(function(){
+  const detalleBody = document.querySelector('#detalleVentaTable tbody');
+  const detalleTotalEl = document.getElementById('detalleTotal');
+  const ventaRows = document.querySelectorAll('.venta-row');
+
+  function clearSelection() {
+    document.querySelectorAll('.venta-row.selected').forEach(r => r.classList.remove('selected'));
+  }
+
+  function renderDetalle(items) {
+    detalleBody.innerHTML = '';
+    let total = 0;
+    if(!items || items.length === 0){
+      detalleBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Sin ítems</td></tr>';
+      detalleTotalEl.textContent = '0.00';
+      return;
+    }
+    items.forEach((it, idx) => {
+      const tr = document.createElement('tr');
+      const subtotal = parseFloat(it.cantidad) * parseFloat(it.precio_unitario);
+      total += subtotal;
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${it.producto_nombre}</td>
+        <td>${it.cantidad}</td>
+        <td>${Number(it.precio_unitario).toFixed(2)}</td>
+        <td>${subtotal.toFixed(2)}</td>
+      `;
+      detalleBody.appendChild(tr);
+    });
+    detalleTotalEl.textContent = total.toFixed(2);
+  }
+
+  async function loadDetalle(idVenta) {
+    try {
+      const resp = await fetch(`/ventas/${idVenta}/detalles.json`, { headers: { 'Accept': 'application/json' }});
+      if(!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      if(data && data.success){
+        renderDetalle(data.data);
+      } else {
+        renderDetalle([]);
+      }
+    } catch (e) {
+      console.error(e);
+      detalleBody.innerHTML = '<tr><td colspan="5" class="text-center text-danger">Error al cargar detalle</td></tr>';
+      detalleTotalEl.textContent = '0.00';
+    }
+  }
+
+  ventaRows.forEach(row => {
+    row.style.cursor = 'pointer';
+    row.addEventListener('click', () => {
+      clearSelection();
+      row.classList.add('selected');
+      const idVenta = row.getAttribute('data-id');
+      renderDetalle([]);
+      loadDetalle(idVenta);
+    });
+  });
+})();
+</script>
+{% endblock %}

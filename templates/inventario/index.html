@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4" style="color: #fd0db9;">Gestión de Inventario</h2>
+    <a href="{{ url_for('inventario.create_inventario') }}" class="btn btn-success mb-3">➕ Nuevo Inventario</a>
+    <table class="table table-striped table-hover table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Producto</th>
+                <th scope="col">Sucursal</th>
+                <th scope="col">Stock Actual</th>
+                <th scope="col">Stock Mínimo</th>
+                <th scope="col">Stock Máximo</th>
+                <th scope="col">Última actualización</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reg in inventario %}
+            <tr
+                class="{% if reg.stock_actual < reg.stock_minimo %}table-danger{% elif reg.stock_actual > reg.stock_maximo %}table-warning{% endif %}">
+                <td>{{ reg.id_inventario }}</td>
+                <td>{{ reg.producto.nombre }}</td>
+                <td>{{ reg.sucursal.nombre }}</td>
+                <td>{{ reg.stock_actual }}</td>
+                <td>{{ reg.stock_minimo }}</td>
+                <td>{{ reg.stock_maximo }}</td>
+                <td>{{ reg.ultima_actualizacion.strftime('%d/%m/%Y %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

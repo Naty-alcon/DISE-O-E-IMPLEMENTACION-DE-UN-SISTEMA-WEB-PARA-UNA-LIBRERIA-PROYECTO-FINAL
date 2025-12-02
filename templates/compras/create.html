@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% block title %}Nueva Compra{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4 fw-bold">🧾 Registrar Compra</h1>
+    <form method="POST">
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Proveedor</label>
+                <select name="id_proveedor" class="form-select" required>
+                    <option value="" disabled selected>Seleccione un proveedor</option>
+                    {% for p in proveedores %}
+                    <option value="{{ p.id_proveedor }}">{{ p.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Sucursal</label>
+                <select name="id_sucursal" class="form-select" required>
+                    <option value="" disabled selected>Seleccione una sucursal</option>
+                    {% for s in sucursales %}
+                    <option value="{{ s.id_sucursal }}">{{ s.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Fecha de Compra</label>
+                <input type="date" name="fecha_compra" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Código de Compra (opcional)</label>
+                <input type="text" name="codigo_compra" class="form-control" placeholder="Ej: CP-2025-0001">
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="button" id="addLine" class="btn btn-outline-primary w-100">➕ Agregar producto</button>
+            </div>
+        </div>
+
+        <!-- Tabla de líneas de compra -->
+        <div class="table-responsive mb-3">
+            <table class="table table-bordered" id="linesTable">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width:28%">Producto (código)</th>
+                        <th style="width:12%">Cantidad</th>
+                        <th style="width:15%">Precio Unitario</th>
+                        <th style="width:15%">Fecha Vencimiento (opcional)</th>
+                        <th style="width:15%">Total línea</th>
+                        <th style="width:5%"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Una línea inicial -->
+                    <tr>
+                        <td>
+                            <select name="producto_id[]" class="form-select producto-select" required>
+                                <option value="" disabled selected>Seleccione un producto</option>
+                                {% for prod in productos %}
+                                <option value="{{ prod.id_producto }}">{{ prod.codigo }} - {{ prod.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td><input type="number" name="cantidad[]" class="form-control cantidad" min="1" value="1" required></td>
+                        <td><input type="number" name="precio_unitario[]" class="form-control precio" min="0" step="0.01" value="0.00" required></td>
+                        <td><input type="date" name="fecha_vencimiento[]" class="form-control"></td>
+                        <td><input type="text" name="total_linea[]" class="form-control total-linea" value="0.00" readonly></td>
+                        <td class="text-center align-middle"><button type="button" class="btn btn-sm btn-danger remove-line">✖</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-end align-items-center gap-3 mb-3">
+            <div class="fw-semibold">Total de la compra:</div>
+            <div><input type="text" id="grandTotal" name="total_compra" class="form-control text-end fw-bold" value="0.00" readonly style="width:160px"></div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Registrar Compra</button>
+            <a href="{{ url_for('compra.index') }}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .total-linea, #grandTotal { background: #f8f9fa; }
+    h1 { font-family: 'Segoe UI', sans-serif; }
+</style>
+
+<script>
+// JS mínimo para añadir/quitar líneas y calcular totales
+function recalcLine(row){
+    const cant = parseFloat(row.querySelector('.cantidad').value) || 0;
+    const price = parseFloat(row.querySelector('.precio').value) || 0;
+    const lineTotal = (cant * price).toFixed(2);
+    row.querySelector('.total-linea').value = lineTotal;
+}
+
+function recalcGrandTotal(){
+    let sum = 0;
+    document.querySelectorAll('.total-linea').forEach(function(el){
+        sum += parseFloat(el.value) || 0;
+    });
+    document.getElementById('grandTotal').value = sum.toFixed(2);
+}
+
+document.addEventListener('click', function(e){
+    if(e.target && e.target.id === 'addLine'){
+        const tbody = document.querySelector('#linesTable tbody');
+        const newRow = tbody.querySelector('tr').cloneNode(true);
+        // reset values
+        newRow.querySelector('.producto-select').selectedIndex = 0;
+        newRow.querySelector('.cantidad').value = 1;
+        newRow.querySelector('.precio').value = '0.00';
+        newRow.querySelector('.total-linea').value = '0.00';
+        tbody.appendChild(newRow);
+    }
+    if(e.target && e.target.classList.contains('remove-line')){
+        const tbody = document.querySelector('#linesTable tbody');
+        if(tbody.querySelectorAll('tr').length > 1){
+            e.target.closest('tr').remove();
+            recalcGrandTotal();
+        } else {
+            // reset last row
+            const row = e.target.closest('tr');
+            row.querySelector('.producto-select').selectedIndex = 0;
+            row.querySelector('.cantidad').value = 1;
+            row.querySelector('.precio').value = '0.00';
+            row.querySelector('.total-linea').value = '0.00';
+            recalcGrandTotal();
+        }
+    }
+});
+
+document.addEventListener('input', function(e){
+    if(e.target && (e.target.classList.contains('cantidad') || e.target.classList.contains('precio'))){
+        const row = e.target.closest('tr');
+        recalcLine(row);
+        recalcGrandTotal();
+    }
+});
+
+// init
+document.querySelectorAll('#linesTable tbody tr').forEach(function(r){ recalcLine(r); });
+recalcGrandTotal();
+</script>
+{% endblock %}

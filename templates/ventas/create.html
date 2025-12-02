@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Nueva Venta{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Registrar Venta</h1>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Cliente</label>
+            <select name="id_cliente" class="form-select" required>
+                {% for c in clientes %}
+                <option value="{{ c.id_cliente }}">{{ c.nombres }} {{ c.apellidos }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Sucursal</label>
+            <select name="id_sucursal" class="form-select" required>
+                {% for s in sucursales %}
+                <option value="{{ s.id_sucursal }}">{{ s.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tipo de Factura</label>
+            <select name="tipo_factura" class="form-select" required>
+                <option value="electrónica">Electrónica</option>
+                <option value="impresa">Impresa</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Tipo de Venta</label>
+            <select name="tipo_venta" class="form-select" required>
+                <option value="mayor">Mayor</option>
+                <option value="menor">Menor</option>
+            </select>
+        </div>
+
+        <h3>Productos</h3>
+        <div id="productos-container">
+            <div class="row mb-2">
+                <div class="col">
+                    <select name="productos" class="form-select">
+                        {% for p in productos %}
+                        <option value="{{ p.id_producto }}">{{ p.nombre }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col">
+                    <input type="number" name="cantidades" class="form-control" placeholder="Cantidad" required>
+                </div>
+                <div class="col">
+                    <input type="number" step="0.01" name="precios" class="form-control" placeholder="Precio Unitario"
+                        required>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Registrar Venta</button>
+    </form>
+</div>
+{% endblock %}

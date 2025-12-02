@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Proveedor{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Detalle del Proveedor</h1>
+    <p><strong>ID:</strong> {{ proveedor.id_proveedor }}</p>
+    <p><strong>Tipo:</strong> {{ proveedor.tipo }}</p>
+    <p><strong>Nombre:</strong> {{ proveedor.nombre }}</p>
+    <p><strong>Dirección:</strong> {{ proveedor.direccion }}</p>
+    <p><strong>Celular:</strong> {{ proveedor.celular }}</p>
+    <p><strong>Email:</strong> {{ proveedor.email }}</p>
+</div>
+{% endblock %}

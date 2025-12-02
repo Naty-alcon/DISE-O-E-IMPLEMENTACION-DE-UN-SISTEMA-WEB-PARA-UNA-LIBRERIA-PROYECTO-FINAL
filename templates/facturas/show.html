@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block title %}Factura{% endblock %}
+{% block content %}
+
+<style>
+  /* Estilos de pantalla para la factura */
+  .invoice {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    background: white;
+    color: #222;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  .invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .company-info h2 { margin: 0 0 6px 0; letter-spacing: 1px; }
+  .company-info p { margin: 0; color: #555; }
+
+  .invoice-meta {
+    text-align: right;
+    font-size: 0.95rem;
+  }
+
+  .bill-to { display:flex; gap:24px; margin-top:18px; }
+  .bill-block { flex:1 }
+  .bill-block h6 { margin:0 0 6px 0; font-weight:700; color:#0d6efd }
+
+  /* Lista en pantalla (sencilla) */
+  .items-list .list-group-item { border: none; padding: 12px 0; }
+  .items-list .badge { font-size: 0.95rem; }
+
+  .summary { margin-top: 18px; }
+
+  /* Estilos optimizados para impresión */
+  @media print {
+    body * { visibility: hidden; }
+    .invoice, .invoice * { visibility: visible; }
+    .invoice { position: absolute; left: 0; top: 0; width: 100%; padding: 12mm; }
+    .no-print { display: none !important; }
+    /* Para impresión, mostrar los items en forma de tabla ancha */
+    .items-list ul { padding:0; margin:0; list-style:none }
+    .items-list li { display: flex; justify-content: space-between; padding:6px 0; border-bottom: 1px solid #e6e6e6; }
+    .items-list .ms-2 { width: 55%; }
+    .items-list .badge { width: 30%; text-align: right; }
+    .company-logo { max-width:140px }
+  }
+
+  /* Botones */
+  .actions { margin-top: 18px; }
+  .actions .btn { margin-right: 8px }
+
+  /* Pequeños ajustes para pantalla pequeña */
+  @media (max-width: 576px) {
+    .invoice-header { flex-direction: column; align-items: stretch }
+    .invoice-meta { text-align: left; margin-top: 8px }
+  }
+
+</style>
+
+<div class="invoice shadow-sm">
+  <div class="invoice-header">
+    <div class="company-info">
+      <h2>Rincón del Estudiante</h2>
+      <p>satelite<br>La Paz, Bolivia<br>Tel: 2288641</p>
+    </div>
+
+    
+  </div>
+
+  <div class="bill-to">
+    <div class="bill-block">
+      <h6>Facturar a</h6>
+      <div>{{ factura.nombre_razon_social }}</div>
+      <div class="text-muted">NIT/CI: {{ factura.nit_ci_cex }}</div>
+    </div>
+
+    <div class="bill-block">
+      <h6>Detalles</h6>
+      <div class="invoice-meta">
+        <div><strong>Nº Factura:</strong> {{ factura.numero_factura }}</div>
+        <div><strong>Fecha:</strong> {{ factura.fecha_emision }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista de productos: vista en pantalla (listado) y adaptada para impresión -->
+  <div class="items-list mt-4">
+    <ul class="list-group">
+      {% for detalle in detalles %}
+      <li class="list-group-item d-flex justify-content-between align-items-start">
+        <div class="ms-2 me-auto">
+          <div class="fw-bold">{{ detalle.producto.nombre }}</div>
+          <div class="text-muted small">Cantidad: {{ detalle.cantidad }} &nbsp;—&nbsp; Precio unitario: Bs {{ "%.2f"|format(detalle.precio_unitario) }}</div>
+        </div>
+        <span class="badge bg-secondary rounded-pill">Bs {{ "%.2f"|format(detalle.cantidad * detalle.precio_unitario) }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Resumen de totales -->
+  <div class="summary row justify-content-end">
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between"><div>Subtotal</div><div>Bs {{ "%.2f"|format(factura.subtotal) }}</div></div>
+          <div class="d-flex justify-content-between"><div>Descuento</div><div>-Bs {{ "%.2f"|format(factura.descuento) }}</div></div>
+          <div class="d-flex justify-content-between"><div>Monto Gift Card</div><div>-Bs {{ "%.2f"|format(factura.monto_gift_card) }}</div></div>
+          <hr>
+          <div class="d-flex justify-content-between"><div class="fw-bold">Total a pagar</div><div class="fw-bold text-success">Bs {{ "%.2f"|format(factura.monto_a_pagar) }}</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <p><strong>Estado:</strong> {{ factura.estado }} &nbsp; &nbsp; <strong>Tipo:</strong> {{ factura.tipo }}</p>
+    <p><strong>Monto en literal:</strong> {{ factura.literal_monto }}</p>
+  </div>
+
+  <div class="actions no-print">
+    <button class="btn btn-primary" onclick="window.print()">Imprimir</button>
+    <a href="{{ url_for('venta.index') }}" class="btn btn-secondary">Volver</a>
+  </div>
+
+</div>
+
+{% endblock %}

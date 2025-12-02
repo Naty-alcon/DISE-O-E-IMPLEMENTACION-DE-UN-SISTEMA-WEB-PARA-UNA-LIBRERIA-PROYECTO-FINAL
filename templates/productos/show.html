@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Producto{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Detalle del Producto</h1>
+    <p><strong>ID:</strong> {{ producto.id_producto }}</p>
+    <p><strong>Categoría:</strong> {{ producto.categoria }}</p>
+    <p><strong>Nombre:</strong> {{ producto.nombre }}</p>
+    <p><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+    <p><strong>Precio:</strong> {{ producto.precio }}</p>
+    <p><strong>Proveedor:</strong> {{ producto.proveedor.nombre }}</p>
+</div>
+{% endblock %}

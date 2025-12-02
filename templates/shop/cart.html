@@ -1,0 +1,458 @@
+{% extends 'base.html' %}
+{% block title %}Carrito{% endblock %}
+{% block content %}
+<style>
+    :root {
+        --primary-lila: #9c27b0;
+        --primary-lila-dark: #7b1fa2;
+        --primary-lila-light: #e1bee7;
+        --secondary-pink: #e91e63;
+        --secondary-pink-dark: #c2185b;
+        --secondary-pink-light: #f8bbd9;
+        --accent-purple: #673ab7;
+        --accent-purple-light: #d1c4e9;
+        --light-bg: #f9f5ff;
+        --dark-text: #4a148c;
+        --medium-text: #7e57c2;
+        --light-text: #b39ddb;
+    }
+    
+    .cart-header {
+        background: linear-gradient(135deg, var(--primary-lila) 0%, var(--secondary-pink) 100%);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 16px;
+        margin-bottom: 2rem;
+        box-shadow: 0 6px 20px rgba(156, 39, 176, 0.2);
+    }
+    
+    .cart-header h1 {
+        font-weight: 700;
+        margin: 0;
+        font-size: 1.8rem;
+    }
+    
+    .cart-empty {
+        background: linear-gradient(135deg, #f9f5ff 0%, #f3e5f5 100%);
+        border: 2px dashed var(--primary-lila-light);
+        border-radius: 16px;
+        padding: 3rem;
+        text-align: center;
+        margin: 2rem 0;
+    }
+    
+    .cart-empty-icon {
+        font-size: 4rem;
+        color: var(--primary-lila);
+        margin-bottom: 1.5rem;
+        opacity: 0.7;
+    }
+    
+    .btn-primary-gradient {
+        background: linear-gradient(135deg, var(--primary-lila) 0%, var(--accent-purple) 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
+    }
+    
+    .btn-primary-gradient:hover {
+        background: linear-gradient(135deg, var(--primary-lila-dark) 0%, var(--accent-purple) 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(156, 39, 176, 0.4);
+        color: white;
+    }
+    
+    .btn-outline-lila {
+        background: transparent;
+        border: 2px solid var(--primary-lila);
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        color: var(--primary-lila);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-outline-lila:hover {
+        background: var(--primary-lila);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(156, 39, 176, 0.2);
+    }
+    
+    .cart-table {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 6px 15px rgba(156, 39, 176, 0.1);
+        border: 1px solid var(--primary-lila-light);
+        margin-bottom: 2rem;
+    }
+    
+    .cart-table thead {
+        background: linear-gradient(135deg, var(--primary-lila-light) 0%, var(--accent-purple-light) 100%);
+        color: var(--dark-text);
+        font-weight: 600;
+    }
+    
+    .cart-table th {
+        border: none;
+        padding: 1.2rem 1.5rem;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .cart-table td {
+        padding: 1.2rem 1.5rem;
+        vertical-align: middle;
+        border-color: var(--primary-lila-light);
+    }
+    
+    .cart-table tbody tr:hover {
+        background-color: rgba(225, 190, 231, 0.1);
+    }
+    
+    .cart-table tfoot {
+        background: linear-gradient(135deg, #f9f5ff 0%, #f3e5f5 100%);
+        font-weight: 700;
+    }
+    
+    .cart-table tfoot th {
+        font-size: 1.1rem;
+        color: var(--dark-text);
+    }
+    
+    .product-name-cell {
+        color: var(--dark-text);
+        font-weight: 600;
+        font-size: 1.05rem;
+    }
+    
+    .price-cell {
+        color: var(--primary-lila);
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+    
+    .quantity-cell {
+        color: var(--medium-text);
+        font-weight: 600;
+    }
+    
+    .subtotal-cell {
+        color: var(--secondary-pink);
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+    
+    .btn-danger-pink {
+        background: linear-gradient(135deg, var(--secondary-pink) 0%, #ff4081 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 0.4rem 1rem;
+        font-weight: 500;
+        color: white;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 8px rgba(233, 30, 99, 0.2);
+    }
+    
+    .btn-danger-pink:hover {
+        background: linear-gradient(135deg, var(--secondary-pink-dark) 0%, #f50057 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(233, 30, 99, 0.3);
+        color: white;
+    }
+    
+    .client-info-card {
+        background: linear-gradient(135deg, #ffffff 0%, var(--light-bg) 100%);
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 6px 15px rgba(156, 39, 176, 0.1);
+        border: 1px solid var(--primary-lila-light);
+        margin-bottom: 2rem;
+    }
+    
+    .client-info-card h2 {
+        color: var(--dark-text);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--primary-lila-light);
+        font-size: 1.4rem;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: var(--dark-text);
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-control, .form-select {
+        border: 2px solid var(--primary-lila-light);
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary-lila);
+        box-shadow: 0 0 0 0.25rem rgba(156, 39, 176, 0.25);
+    }
+    
+    .form-check-input:checked {
+        background-color: var(--primary-lila);
+        border-color: var(--primary-lila);
+    }
+    
+    .form-check-input:focus {
+        border-color: var(--primary-lila);
+        box-shadow: 0 0 0 0.25rem rgba(156, 39, 176, 0.25);
+    }
+    
+    .form-switch .form-check-input {
+        width: 3rem;
+        height: 1.5rem;
+        margin-right: 0.5rem;
+    }
+    
+    .form-check-label {
+        color: var(--dark-text);
+        font-weight: 500;
+    }
+    
+    .action-buttons {
+        background: linear-gradient(135deg, #f9f5ff 0%, #f3e5f5 100%);
+        border-radius: 16px;
+        padding: 1.5rem;
+        border: 1px solid var(--primary-lila-light);
+        margin-top: 2rem;
+    }
+    
+    .total-amount {
+        background: linear-gradient(135deg, var(--primary-lila) 0%, var(--accent-purple) 100%);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
+    }
+    
+    .payment-method-icon {
+        color: var(--primary-lila);
+        margin-right: 0.5rem;
+    }
+    
+    /* Animaciones */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .cart-table, .client-info-card, .action-buttons {
+        animation: fadeIn 0.5s ease forwards;
+    }
+</style>
+
+<div class="cart-header d-flex justify-content-between align-items-center">
+    <h1>🛒 Mi Carrito</h1>
+    <div class="total-amount">
+        Total: Bs {{ '%.2f'|format(total) if items|length > 0 else '0.00' }}
+    </div>
+</div>
+
+{% if items|length == 0 %}
+<div class="cart-empty">
+    <div class="cart-empty-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" class="bi bi-cart-x" viewBox="0 0 16 16">
+            <path d="M7.354 5.646a.5.5 0 1 0-.708.708L7.793 7.5 6.646 8.646a.5.5 0 1 0 .708.708L8.5 8.207l1.146 1.147a.5.5 0 0 0 .708-.708L9.207 7.5l1.147-1.146a.5.5 0 0 0-.708-.708L8.5 6.793 7.354 5.646z"/>
+            <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1H.5zm3.915 10L3.102 4h10.796l-1.313 7h-8.17zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+        </svg>
+    </div>
+    <h3 class="h4 mb-3" style="color: var(--dark-text);">Tu carrito está vacío</h3>
+    <p class="mb-4" style="color: var(--medium-text);">Agrega algunos productos increíbles de nuestra tienda</p>
+    <a class="btn btn-primary-gradient" href="{{ url_for('shop.catalogo_publico') }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left me-2" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+        </svg>
+        Ir a la tienda
+    </a>
+</div>
+{% else %}
+<div class="cart-table">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th class="ps-4">Producto</th>
+                <th class="text-end">Precio</th>
+                <th class="text-end">Cantidad</th>
+                <th class="text-end">Subtotal</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for it in items %}
+            <tr>
+                <td class="ps-4 product-name-cell">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-lila-light) 0%, var(--secondary-pink-light) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary-lila);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-box-seam" viewBox="0 0 16 16">
+                                <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5 8 5.961 14.154 3.5 8.186 1.113zM15 4.239l-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464L7.443.184z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            {{ it.nombre }}
+                            <div class="text-muted small" style="color: var(--light-text) !important;">ID: {{ it.id_producto }}</div>
+                        </div>
+                    </div>
+                </td>
+                <td class="text-end price-cell">Bs {{ '%.2f'|format(it.precio) }}</td>
+                <td class="text-end quantity-cell">
+                    <span class="badge rounded-pill" style="background-color: var(--primary-lila-light); color: var(--dark-text); font-size: 0.9rem; padding: 0.5rem 0.9rem;">{{ it.cantidad }}</span>
+                </td>
+                <td class="text-end subtotal-cell">Bs {{ '%.2f'|format(it.subtotal) }}</td>
+                <td class="text-center">
+                    <form action="{{ url_for('shop.eliminar_item') }}" method="post" class="d-inline">
+                        <input type="hidden" name="id_producto" value="{{ it.id_producto }}" />
+                        <button type="submit" class="btn btn-danger-pink">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-trash me-1" viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5Zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5Zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6Z"/>
+                                <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1ZM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118ZM2.5 3h11V2h-11v1Z"/>
+                            </svg>
+                            Quitar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="3" class="text-end ps-4">Total del carrito</th>
+                <th class="text-end" style="color: var(--secondary-pink); font-size: 1.3rem;">Bs {{ '%.2f'|format(total) }}</th>
+                <th class="text-center"></th>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="client-info-card">
+    <h2>👤 Datos del cliente</h2>
+    <form action="{{ url_for('shop.checkout') }}" method="post" class="row g-4">
+        <div class="col-12">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="chkRegistrado" name="cliente_registrado">
+                <label class="form-check-label" for="chkRegistrado" style="font-size: 1.05rem;">Soy cliente registrado</label>
+            </div>
+        </div>
+        
+        <div class="col-md-6 registrado-only d-none">
+            <label class="form-label">Correo o NIT</label>
+            <input type="text" class="form-control" name="buscar" placeholder="correo@dominio.com o NIT" />
+            <small class="form-text" style="color: var(--medium-text);">Ingresa tu correo o NIT si ya estás registrado</small>
+        </div>
+        
+        <div class="col-md-4">
+            <label class="form-label">Tipo de cliente</label>
+            <select name="tipo" class="form-select">
+                <option value="persona">👤 Persona</option>
+                <option value="empresa">🏢 Empresa</option>
+            </select>
+        </div>
+        
+        <div class="col-md-6">
+            <label class="form-label">Nombres</label>
+            <input class="form-control" name="nombres" required />
+        </div>
+        
+        <div class="col-md-6">
+            <label class="form-label">Apellidos</label>
+            <input class="form-control" name="apellidos" required />
+        </div>
+        
+        <div class="col-md-4">
+            <label class="form-label">NIT</label>
+            <input class="form-control" name="nit" placeholder="Opcional" />
+        </div>
+        
+        <div class="col-md-8">
+            <label class="form-label">Dirección</label>
+            <input class="form-control" name="direccion" placeholder="Dirección completa" />
+        </div>
+        
+        <div class="col-md-4">
+            <label class="form-label">Celular</label>
+            <input class="form-control" name="celular" placeholder="Ej: 77777777" />
+        </div>
+        
+        <div class="col-md-8">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" name="correo" placeholder="correo@ejemplo.com" />
+        </div>
+        
+        <div class="col-md-6">
+            <label class="form-label">Método de pago</label>
+            <select name="metodo_pago" class="form-select" required>
+                <option value="efectivo">💵 Efectivo</option>
+                <option value="tarjeta">💳 Tarjeta</option>
+                <option value="transferencia">🏦 Transferencia</option>
+                <option value="qr">📱 QR</option>
+            </select>
+        </div>
+        
+        <div class="col-12 mt-4">
+            <div class="action-buttons">
+                <div class="d-flex justify-content-between align-items-center">
+                    <a class="btn btn-outline-lila" href="{{ url_for('shop.catalogo_publico') }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left me-2" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                        </svg>
+                        Seguir comprando
+                    </a>
+                    
+                    <button type="submit" class="btn btn-primary-gradient">
+                        Finalizar compra
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg ms-2" viewBox="0 0 16 16">
+                            <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+(function(){
+    const chk = document.getElementById('chkRegistrado');
+    const regOnly = document.querySelectorAll('.registrado-only');
+    
+    function toggle(){
+        regOnly.forEach(el => el.classList.toggle('d-none', !chk.checked));
+    }
+    
+    if (chk) {
+        chk.addEventListener('change', toggle);
+        // Inicializar estado
+        toggle();
+    }
+    
+    // Añadir efecto a botones de quitar
+    document.querySelectorAll('.btn-danger-pink').forEach(button => {
+        button.addEventListener('click', function(e) {
+            if (!confirm('¿Estás seguro de quitar este producto del carrito?')) {
+                e.preventDefault();
+            }
+        });
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}

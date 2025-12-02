@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Pago - Rincón del Estudiante{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Pago de la venta #{{ venta.id_venta }}</h2>
+  <p>Por favor complete el pago antes de que le emitamos la factura.</p>
+
+  <div class="row">
+    <div class="col-md-6">
+      <h5>Transferencia bancaria</h5>
+      <p><strong>Banco:</strong> {{ account.banco }}<br>
+      <strong>Titular:</strong> {{ account.titular }}<br>
+      <strong>IBAN:</strong> {{ account.iban }}</p>
+      <p><strong>Monto a pagar:</strong> Bs {{ "%.2f"|format(account.monto) }}</p>
+      <p>Escanee el código QR para copiar los datos de pago en su app bancaria.</p>
+      <img src="{{ qr_url }}" alt="QR transferencia" class="img-fluid" style="max-width:260px">
+      <form action="{{ url_for('shop.confirmar_pago') }}" method="post" class="mt-3">
+        <input type="hidden" name="id_venta" value="{{ venta.id_venta }}">
+        <input type="hidden" name="metodo" value="transferencia">
+        <div class="mb-2">
+          <label class="form-label">Referencia de transferencia (número de operación)</label>
+          <input name="referencia" class="form-control" required>
+        </div>
+        <button class="btn btn-success">He pagado por transferencia</button>
+      </form>
+    </div>
+
+    <div class="col-md-6">
+      <h5>Tarjeta bancaria (simulado)</h5>
+      <p>Puede simular el pago con tarjeta. En producción aquí iría la integración con el gateway.</p>
+      <form action="{{ url_for('shop.confirmar_pago') }}" method="post">
+        <input type="hidden" name="id_venta" value="{{ venta.id_venta }}">
+        <input type="hidden" name="metodo" value="tarjeta">
+        <div class="mb-2">
+          <label class="form-label">Número de tarjeta</label>
+          <input name="numero" class="form-control" placeholder="XXXX XXXX XXXX XXXX" required>
+        </div>
+        <div class="row">
+          <div class="col-6 mb-2"><label class="form-label">Expiración</label><input name="exp" class="form-control" placeholder="MM/AA" required></div>
+          <div class="col-6 mb-2"><label class="form-label">CVV</label><input name="cvv" class="form-control" required></div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Titular</label>
+          <input name="titular" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Referencia interna (opcional)</label>
+          <input name="referencia" class="form-control">
+        </div>
+        <button class="btn btn-primary">Pagar con tarjeta (simulado)</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <a href="{{ url_for('shop.catalogo_publico') }}" class="btn btn-link">Volver al catálogo</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Compra{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Gestión de Compras</h1>
+    <a href="{{ url_for('compra.create') }}" class="btn btn-success mb-3">➕ Nueva Compra</a>
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Proveedor</th>
+                <th>Sucursal</th>
+                <th>Fecha</th>
+                <th>Total (Bs)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in compras %}
+            <tr>
+                <td>{{ c.id_compra }}</td>
+                <td>{{ c.proveedor.nombre }}</td>
+                <td>{{ c.sucursal.nombre }}</td>
+                <td>{{ c.fecha_compra.strftime('%d/%m/%Y') }}</td>
+                <td>{{ "%.2f"|format(c.total) }}</td>
+                <td>
+                    <a href="{{ url_for('compra.show', id_compra=c.id_compra) }}" class="btn btn-info btn-sm">🔍 Ver</a>
+                    
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center">No hay compras registradas</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

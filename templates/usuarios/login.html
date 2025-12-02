@@ -1,0 +1,808 @@
+{% extends 'base.html' %}
+{% block title %}Login - Rincón del Estudiante{% endblock %}
+{% block content %}
+<div class="login-full-page-container">
+    <div class="login-background-overlay"></div>
+    
+    <div class="login-content-wrapper">
+        <div class="login-main-card">
+            <!-- Header del login -->
+            <div class="login-header-section">
+                <div class="login-icon-container">
+                    <svg class="login-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+                    </svg>
+                </div>
+                <h1 class="login-title">Login</h1>
+                <p class="login-subtitle">Bienvenido al Rincón del Estudiante</p>
+            </div>
+            
+            <!-- Mensajes de error -->
+            {% if error %}
+            <div class="login-error-alert" id="loginError">
+                <div class="error-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                    </svg>
+                </div>
+                <div class="error-message">
+                    <strong>Error:</strong> {{ error }}
+                </div>
+                <button class="error-close-btn" onclick="document.getElementById('loginError').style.display='none'">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                    </svg>
+                </button>
+            </div>
+            {% endif %}
+            
+            <!-- Formulario de login -->
+            <form method="POST" id="loginForm" class="login-form">
+                <div class="form-input-group">
+                    <label for="username" class="input-label">Username</label>
+                    <div class="input-with-icon">
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="usuario" 
+                            class="form-input" 
+                            placeholder="admin(s)" 
+                            required
+                            autofocus
+                        >
+                        <span class="input-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="form-input-group">
+                    <label for="password" class="input-label">Password</label>
+                    <div class="input-with-icon">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="●●●●●●●●" 
+                            required
+                        >
+                        <span class="input-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path fill="currentColor" d="M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="form-options-row">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="remember" name="remember" checked>
+                        <span class="checkmark"></span>
+                        <span class="checkbox-text">Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password-link">forgot password?</a>
+                </div>
+                
+                <button type="submit" class="login-submit-btn" id="loginSubmitBtn">
+                    <span class="btn-text">ingresar</span>
+                    <span class="btn-spinner" style="display: none;">
+                        <svg class="spinner-svg" viewBox="0 0 50 50">
+                            <circle class="spinner-path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                        </svg>
+                    </span>
+                </button>
+            </form>
+            
+            <!-- Sección de registro -->
+            <div class="register-section">
+                <p class="register-text">¿No tienes una cuenta? <a href="#" class="register-link">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Variables de colores */
+    :root {
+        --lila-primary: #9c27b0;
+        --lila-dark: #7b1fa2;
+        --lila-light: #e1bee7;
+        --lila-ultralight: #f3e5f5;
+        --rosa-primary: #e91e63;
+        --rosa-dark: #c2185b;
+        --rosa-light: #f8bbd9;
+        --rosa-ultralight: #fce4ec;
+        --white: #ffffff;
+        --gray-50: #fafafa;
+        --gray-100: #f5f5f5;
+        --gray-200: #eeeeee;
+        --gray-300: #e0e0e0;
+        --gray-400: #bdbdbd;
+        --gray-500: #9e9e9e;
+        --gray-600: #757575;
+        --gray-700: #616161;
+        --gray-800: #424242;
+        --gray-900: #212121;
+        --success: #4caf50;
+        --error: #f44336;
+        --warning: #ff9800;
+        --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+        --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+        --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+        --shadow-xl: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    
+    /* Reset y configuración base */
+    .login-full-page-container {
+        min-height: 100vh;
+        min-height: calc(100vh - 60px); /* Ajusta según la altura de tu navbar */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, 
+            rgba(156, 39, 176, 0.05) 0%, 
+            rgba(233, 30, 99, 0.05) 100%);
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .login-background-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 10% 20%, rgba(156, 39, 176, 0.08) 0%, transparent 40%),
+            radial-gradient(circle at 90% 80%, rgba(233, 30, 99, 0.08) 0%, transparent 40%);
+        z-index: 0;
+        pointer-events: none;
+    }
+    
+    .login-content-wrapper {
+        width: 100%;
+        max-width: 480px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    /* Tarjeta principal */
+    .login-main-card {
+        background: var(--white);
+        border-radius: 20px;
+        box-shadow: var(--shadow-xl);
+        overflow: hidden;
+        border: 1px solid var(--gray-200);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .login-main-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+    
+    /* Header */
+    .login-header-section {
+        background: linear-gradient(135deg, var(--lila-primary) 0%, var(--rosa-primary) 100%);
+        padding: 3rem 2rem;
+        text-align: center;
+        color: var(--white);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .login-header-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+            radial-gradient(circle at 70% 70%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+    
+    .login-icon-container {
+        margin-bottom: 1.5rem;
+    }
+    
+    .login-icon {
+        width: 64px;
+        height: 64px;
+        color: var(--white);
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    }
+    
+    .login-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin: 0 0 0.5rem 0;
+        letter-spacing: -0.5px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        position: relative;
+    }
+    
+    .login-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin: 0;
+        font-weight: 400;
+        position: relative;
+    }
+    
+    /* Error alert */
+    .login-error-alert {
+        background: linear-gradient(135deg, rgba(244, 67, 54, 0.1) 0%, rgba(233, 30, 99, 0.1) 100%);
+        border: 1px solid rgba(244, 67, 54, 0.2);
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        margin: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        animation: slideDown 0.4s ease-out;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .error-icon svg {
+        width: 24px;
+        height: 24px;
+        color: var(--error);
+    }
+    
+    .error-message {
+        flex: 1;
+        color: var(--gray-800);
+        font-size: 0.95rem;
+    }
+    
+    .error-close-btn {
+        background: none;
+        border: none;
+        padding: 0.5rem;
+        cursor: pointer;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+    }
+    
+    .error-close-btn:hover {
+        background-color: rgba(0,0,0,0.05);
+    }
+    
+    .error-close-btn svg {
+        width: 20px;
+        height: 20px;
+        color: var(--gray-600);
+    }
+    
+    /* Formulario */
+    .login-form {
+        padding: 2rem;
+    }
+    
+    .form-input-group {
+        margin-bottom: 1.75rem;
+    }
+    
+    .input-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--gray-800);
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .input-with-icon {
+        position: relative;
+    }
+    
+    .form-input {
+        width: 100%;
+        padding: 1rem 3rem 1rem 1rem;
+        border: 2px solid var(--gray-300);
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--gray-900);
+        background-color: var(--white);
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+    
+    .form-input:focus {
+        outline: none;
+        border-color: var(--lila-primary);
+        box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.1);
+        background-color: var(--white);
+    }
+    
+    .form-input::placeholder {
+        color: var(--gray-500);
+        font-style: italic;
+    }
+    
+    .input-icon {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--lila-primary);
+        pointer-events: none;
+        opacity: 0.7;
+    }
+    
+    .input-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    /* Opciones del formulario */
+    .form-options-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--gray-200);
+    }
+    
+    .checkbox-container {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+        position: relative;
+        padding-left: 2rem;
+    }
+    
+    .checkbox-container input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+    }
+    
+    .checkmark {
+        position: absolute;
+        left: 0;
+        height: 20px;
+        width: 20px;
+        background-color: var(--white);
+        border: 2px solid var(--gray-400);
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+    
+    .checkbox-container:hover input ~ .checkmark {
+        border-color: var(--lila-primary);
+    }
+    
+    .checkbox-container input:checked ~ .checkmark {
+        background-color: var(--lila-primary);
+        border-color: var(--lila-primary);
+    }
+    
+    .checkmark:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+    
+    .checkbox-container input:checked ~ .checkmark:after {
+        display: block;
+    }
+    
+    .checkbox-container .checkmark:after {
+        left: 6px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+    
+    .checkbox-text {
+        color: var(--gray-700);
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+    
+    .forgot-password-link {
+        color: var(--rosa-primary);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+    }
+    
+    .forgot-password-link:hover {
+        color: var(--rosa-dark);
+        background-color: rgba(233, 30, 99, 0.05);
+        text-decoration: none;
+    }
+    
+    /* Botón de submit */
+    .login-submit-btn {
+        background: linear-gradient(135deg, var(--lila-primary) 0%, var(--rosa-primary) 100%);
+        color: var(--white);
+        border: none;
+        border-radius: 10px;
+        padding: 1.125rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        width: 100%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .login-submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(156, 39, 176, 0.4);
+    }
+    
+    .login-submit-btn:active {
+        transform: translateY(0);
+    }
+    
+    .login-submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none !important;
+    }
+    
+    .btn-text {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .btn-spinner {
+        display: none;
+    }
+    
+    .spinner-svg {
+        width: 24px;
+        height: 24px;
+        animation: rotate 2s linear infinite;
+        transform-origin: center center;
+    }
+    
+    .spinner-path {
+        stroke: currentColor;
+        stroke-linecap: round;
+        animation: dash 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes rotate {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+    
+    @keyframes dash {
+        0% {
+            stroke-dasharray: 1, 150;
+            stroke-dashoffset: 0;
+        }
+        50% {
+            stroke-dasharray: 90, 150;
+            stroke-dashoffset: -35;
+        }
+        100% {
+            stroke-dasharray: 90, 150;
+            stroke-dashoffset: -124;
+        }
+    }
+    
+    /* Efecto de ripple para el botón */
+    .login-submit-btn::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.5);
+        opacity: 0;
+        border-radius: 100%;
+        transform: scale(1, 1) translate(-50%);
+        transform-origin: 50% 50%;
+    }
+    
+    .login-submit-btn:focus:not(:active)::after {
+        animation: ripple 1s ease-out;
+    }
+    
+    @keyframes ripple {
+        0% {
+            transform: scale(0, 0);
+            opacity: 0.5;
+        }
+        100% {
+            transform: scale(40, 40);
+            opacity: 0;
+        }
+    }
+    
+    /* Sección de registro */
+    .register-section {
+        padding: 1.5rem 2rem 2rem;
+        border-top: 1px solid var(--gray-200);
+        text-align: center;
+    }
+    
+    .register-text {
+        color: var(--gray-600);
+        font-size: 1rem;
+        margin: 0;
+    }
+    
+    .register-link {
+        color: var(--lila-primary);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+    }
+    
+    .register-link:hover {
+        color: var(--lila-dark);
+        background-color: rgba(156, 39, 176, 0.05);
+        text-decoration: none;
+    }
+    
+    /* Responsive */
+    @media (max-width: 640px) {
+        .login-full-page-container {
+            padding: 1rem;
+        }
+        
+        .login-main-card {
+            border-radius: 16px;
+        }
+        
+        .login-header-section {
+            padding: 2rem 1.5rem;
+        }
+        
+        .login-title {
+            font-size: 2rem;
+        }
+        
+        .login-subtitle {
+            font-size: 1rem;
+        }
+        
+        .login-form {
+            padding: 1.5rem;
+        }
+        
+        .form-options-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .login-error-alert {
+            margin: 1.5rem;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            gap: 0.75rem;
+        }
+        
+        .error-close-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .login-header-section {
+            padding: 1.5rem 1rem;
+        }
+        
+        .login-form {
+            padding: 1.25rem;
+        }
+        
+        .register-section {
+            padding: 1.25rem 1rem 1.5rem;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const rememberCheckbox = document.getElementById('remember');
+    const submitBtn = document.getElementById('loginSubmitBtn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnSpinner = submitBtn.querySelector('.btn-spinner');
+    
+    // Placeholders dinámicos
+    const userPlaceholders = ['admin', 'user', 'student', 'teacher'];
+    let userPlaceholderIndex = 0;
+    
+    function rotateUserPlaceholder() {
+        usernameInput.placeholder = userPlaceholders[userPlaceholderIndex] + '(s)';
+        userPlaceholderIndex = (userPlaceholderIndex + 1) % userPlaceholders.length;
+    }
+    
+    // Inicializar y rotar placeholder
+    rotateUserPlaceholder();
+    setInterval(rotateUserPlaceholder, 3000);
+    
+    // Efectos visuales en inputs
+    const inputs = [usernameInput, passwordInput];
+    inputs.forEach(input => {
+        // Efecto al enfocar
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'translateY(-2px)';
+            this.style.boxShadow = '0 4px 12px rgba(156, 39, 176, 0.15)';
+        });
+        
+        // Efecto al perder foco
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'translateY(0)';
+            this.style.boxShadow = '';
+        });
+        
+        // Validación en tiempo real
+        input.addEventListener('input', function() {
+            if (this.value.trim().length > 0) {
+                if (this.type === 'text' && this.value.length >= 3) {
+                    this.style.borderColor = 'var(--success)';
+                } else if (this.type === 'password' && this.value.length >= 6) {
+                    this.style.borderColor = 'var(--success)';
+                } else {
+                    this.style.borderColor = 'var(--lila-primary)';
+                }
+            } else {
+                this.style.borderColor = 'var(--gray-300)';
+            }
+        });
+    });
+    
+    // Cargar datos guardados
+    const savedUsername = localStorage.getItem('savedUsername');
+    const savedRemember = localStorage.getItem('rememberMe') === 'true';
+    
+    if (savedUsername && savedRemember) {
+        usernameInput.value = savedUsername;
+        rememberCheckbox.checked = true;
+    }
+    
+    // Manejar envío del formulario
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+        
+      
+        
+        
+        // Mostrar estado de carga
+        btnText.style.opacity = '0.5';
+        btnSpinner.style.display = 'block';
+        submitBtn.disabled = true;
+        
+        // Guardar datos si "Remember me" está marcado
+        if (rememberCheckbox.checked) {
+            localStorage.setItem('savedUsername', username);
+            localStorage.setItem('rememberMe', 'true');
+        } else {
+            localStorage.removeItem('savedUsername');
+            localStorage.removeItem('rememberMe');
+        }
+        
+        // Simular tiempo de carga (en producción, esto sería real)
+        setTimeout(() => {
+            form.submit();
+        }, 1500);
+    });
+    
+    function showValidationError(input, message) {
+        // Agitar el input
+        input.style.animation = 'none';
+        setTimeout(() => {
+            input.style.animation = 'shake 0.5s ease-in-out';
+        }, 10);
+        
+        // Cambiar borde a rojo
+        input.style.borderColor = 'var(--error)';
+        
+        // Crear o actualizar mensaje de error
+        let errorAlert = document.querySelector('.login-error-alert');
+        
+        if (!errorAlert) {
+            errorAlert = document.createElement('div');
+            errorAlert.className = 'login-error-alert';
+            errorAlert.id = 'validationError';
+            errorAlert.innerHTML = `
+                <div class="error-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                    </svg>
+                </div>
+                <div class="error-message">
+                    <strong>Error de validación:</strong> ${message}
+                </div>
+                <button class="error-close-btn" onclick="this.parentElement.style.display='none'">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                    </svg>
+                </button>
+            `;
+            
+            // Insertar después del header
+            const header = document.querySelector('.login-header-section');
+            header.parentNode.insertBefore(errorAlert, header.nextSibling);
+        } else {
+            errorAlert.querySelector('.error-message').innerHTML = 
+                `<strong>Error de validación:</strong> ${message}`;
+            errorAlert.style.display = 'flex';
+        }
+        
+        // Auto-ocultar después de 5 segundos
+        setTimeout(() => {
+            if (errorAlert && errorAlert.style.display !== 'none') {
+                errorAlert.style.display = 'none';
+            }
+        }, 5000);
+        
+        // Enfocar el input
+        input.focus();
+    }
+    
+    // Añadir animación de shake si no existe
+    if (!document.querySelector('style#shake-animation')) {
+        const shakeStyle = document.createElement('style');
+        shakeStyle.id = 'shake-animation';
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+    }
+});
+</script>
+{% endblock %}

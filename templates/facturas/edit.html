@@ -1,0 +1,10 @@
+@facturas_bp.route('/factura/<int:id>/editar', methods=['GET','POST'])
+def editar_factura(id):
+    factura = Factura.query.get_or_404(id)
+    if request.method == 'POST':
+        factura.cliente = request.form['cliente']
+        factura.total = request.form['total']
+        db.session.commit()
+        return redirect(url_for('facturas.listar_facturas'))
+    return render_template('editar_factura.html', factura=factura)
+    

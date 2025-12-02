@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Sucursales{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Gestión de Sucursales</h1>
+    <a href="{{ url_for('sucursal.create') }}" class="btn btn-success mb-3">➕ Nueva Sucursal</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Dirección</th>
+                <th>Teléfono</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sucursales %}
+            <tr>
+                <td>{{ s.id_sucursal }}</td>
+                <td>{{ s.nombre }}</td>
+                <td>{{ s.direccion }}</td>
+                <td>{{ s.telefono }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
